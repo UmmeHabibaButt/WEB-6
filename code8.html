@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html ng-app="app8">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="Ctrl">
+
+<form name="form">
+  Username: <input ng-model="user" required><br><br>
+  Password: <input type="password" ng-model="pass" required><br><br>
+  <button ng-disabled="form.$invalid">Login</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html ng-app="app4">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="Ctrl">
+
+<h3>Factorial & Square</h3>
+<input type="number" ng-model="num"><br><br>
+
+<button ng-click="square()">Square</button>
+<button ng-click="fact()">Factorial</button>
+
+<p>Result: {{result}}</p>
+
+<script>
+angular.module('app4', [])
+.controller('Ctrl', function($scope){
+  $scope.square = function(){
+    $scope.result = $scope.num * $scope.num;
+  };
+  $scope.fact = function(){
+    let n = $scope.num, f=1;
+    for(let i=1;i<=n;i++) f*=i;
+    $scope.result = f;
+  };
+});
+</script>
+</body>
+</html>

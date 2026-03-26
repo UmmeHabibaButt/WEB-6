@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html ng-app="app9">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="Ctrl">
+
+<h3>Employee Search</h3>
+<input ng-model="search">
+
+<ul>
+  <li ng-repeat="e in employees | filter:search">
+    {{e.name}} - {{e.salary}}
+  </li>
+</ul>
+
+<script>
+angular.module('app9', [])
+.controller('Ctrl', function($scope){
+  $scope.employees=[
+    {name:'John',salary:5000},
+    {name:'Jane',salary:6000}
+  ];
+});
+</script>
+</body>
+</html>

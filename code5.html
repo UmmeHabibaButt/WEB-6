@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html ng-app="app5">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="Ctrl">
+
+<h3>Students</h3>
+<ul>
+  <li ng-repeat="s in students">{{s.name}} - {{s.cgpa}}</li>
+</ul>
+
+<p>Total Students: {{students.length}}</p>
+
+<script>
+angular.module('app5', [])
+.controller('Ctrl', function($scope){
+  $scope.students = [
+    {name:'A', cgpa:8.5},
+    {name:'B', cgpa:7.8}
+  ];
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html ng-app="app6">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="Ctrl">
+
+<h3>To-Do</h3>
+<input ng-model="task">
+<button ng-click="add()">Add</button>
+
+<ul>
+  <li ng-repeat="t in tasks">
+    <input ng-model="t.name">
+    <button ng-click="delete($index)">Delete</button>
+  </li>
+</ul>
+
+<script>
+angular.module('app6', [])
+.controller('Ctrl', function($scope){
+  $scope.tasks=[{name:'Task1'}];
+  $scope.add=function(){
+    $scope.tasks.push({name:$scope.task});
+    $scope.task="";
+  };
+  $scope.delete=function(i){
+    $scope.tasks.splice(i,1);
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html ng-app="app3">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="Ctrl">
+
+<h3>Calculator</h3>
+<input type="number" ng-model="a">
+<input type="number" ng-model="b"><br><br>
+
+<button ng-click="calc('+')">+</button>
+<button ng-click="calc('-')">-</button>
+<button ng-click="calc('*')">*</button>
+<button ng-click="calc('/')">/</button>
+
+<h4>Result: {{result}}</h4>
+
+<script>
+angular.module('app3', [])
+.controller('Ctrl', function($scope){
+  $scope.calc = function(op){
+    let a = $scope.a, b = $scope.b;
+    if(op==='+') $scope.result = a+b;
+    if(op==='-') $scope.result = a-b;
+    if(op==='*') $scope.result = a*b;
+    if(op==='/') $scope.result = a/b;
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html ng-app="app11">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="Ctrl">
+
+<ul>
+  <li ng-repeat="s in students">
+    {{s.name | uppercase}}
+  </li>
+</ul>
+
+<script>
+angular.module('app11', [])
+.controller('Ctrl', function($scope){
+  $scope.students=[{name:'john'},{name:'alice'}];
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html ng-app="app2">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="Ctrl">
+
+<h3>Shopping List</h3>
+<input ng-model="item">
+<button ng-click="add()">Add</button>
+
+<ul>
+  <li ng-repeat="i in items">
+    {{i}} <button ng-click="remove($index)">Remove</button>
+  </li>
+</ul>
+
+<script>
+angular.module('app2', [])
+.controller('Ctrl', function($scope){
+  $scope.items = ["Milk","Bread","Eggs"];
+  $scope.add = function(){
+    if($scope.item) $scope.items.push($scope.item);
+    $scope.item = "";
+  };
+  $scope.remove = function(i){
+    $scope.items.splice(i,1);
+  };
+});
+</script>
+</body>
+</html>

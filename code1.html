@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html ng-app="app1">
+<head>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="Ctrl">
+  <h3>Full Name</h3>
+  First Name: <input ng-model="first"><br><br>
+  Last Name: <input ng-model="last"><br><br>
+  <b>Full Name:</b> {{first + ' ' + last}}
+
+<script>
+angular.module('app1', [])
+.controller('Ctrl', function($scope){
+  $scope.first = "John";
+  $scope.last = "Doe";
+});
+</script>
+</body>
+</html>

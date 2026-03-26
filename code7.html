@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html ng-app="app7">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="Ctrl">
+
+<h3>Users CRUD</h3>
+<input ng-model="user.name">
+<button ng-click="save()">Save</button>
+
+<ul>
+  <li ng-repeat="u in users">
+    {{u.name}}
+    <button ng-click="edit(u)">Edit</button>
+    <button ng-click="delete($index)">Delete</button>
+  </li>
+</ul>
+
+<script>
+angular.module('app7', [])
+.controller('Ctrl', function($scope){
+  $scope.users=[];
+  $scope.save=function(){
+    $scope.users.push(angular.copy($scope.user));
+    $scope.user={};
+  };
+  $scope.edit=function(u){
+    $scope.user=u;
+  };
+  $scope.delete=function(i){
+    $scope.users.splice(i,1);
+  };
+});
+</script>
+</body>
+</html>
